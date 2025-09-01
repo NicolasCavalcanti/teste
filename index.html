@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trekko – Trilhas e guias no Brasil | Conecte-se com a natureza</title>
+    <meta name="description" content="Descubra trilhas incríveis, encontre guias experientes certificados CADASTUR e planeje sua próxima aventura na natureza brasileira.">
+    <meta name="keywords" content="trilhas, trekking, guias, natureza, aventura, brasil, cadastur, montanha, cachoeira">
+    
+    <!-- Google Analytics 4 -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S816P190VN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-S816P190VN');
+    </script>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2482023752745520" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-2482023752745520">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.trekko.com.br/">
+    <meta property="og:title" content="Trekko – Trilhas e guias no Brasil">
+    <meta property="og:description" content="Descubra trilhas incríveis, encontre guias experientes certificados CADASTUR e planeje sua próxima aventura na natureza brasileira.">
+    <meta property="og:image" content="https://www.trekko.com.br/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.trekko.com.br/">
+    <meta property="twitter:title" content="Trekko – Trilhas e guias no Brasil">
+    <meta property="twitter:description" content="Descubra trilhas incríveis, encontre guias experientes certificados CADASTUR e planeje sua próxima aventura na natureza brasileira.">
+    <meta property="twitter:image" content="https://www.trekko.com.br/images/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <style>
+        :root {
+            --verde-floresta: #2D6A4F;
+            --marrom-terra: #7C4B2A;
+            --azul-petroleo: #1E3A5F;
+            --bege-areia: #E7D9C0;
+            --cinza-grafite: #333333;
+            --branco: #FFFFFF;
+            --cinza-claro: #F8F9FA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            color: var(--cinza-grafite);
+            overflow-x: hidden;
+        }
+
+        .font-sora {
+            font-family: 'Sora', sans-serif;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--verde-floresta);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--cinza-grafite);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--verde-floresta);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--verde-floresta);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #245a42;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--verde-floresta);
+            border: 2px solid var(--verde-floresta);
+        }
+
+        .btn-secondary:hover {
+            background: var(--verde-floresta);
+            color: white;
+        }
+
+        /* Search Bar Compact */
+        .search-compact {
+            display: none;
+            background: white;
+            border-radius: 2rem;
+            padding: 0.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-left: 2rem;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-compact.visible {
+            display: flex;
+        }
+
+        .search-compact input {
+            border: none;
+            outline: none;
+            padding: 0.5rem 1rem;
+            flex: 1;
+            border-radius: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(45, 106, 79, 0.4), rgba(30, 58, 95, 0.4)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .search-hero {
+            background: white;
+            border-radius: 2rem;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .search-field {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .search-field label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--cinza-grafite);
+        }
+
+        .search-field input, .search-field select {
+            border: none;
+            outline: none;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            background: var(--cinza-claro);
+            color: var(--cinza-grafite);
+            font-size: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--cinza-grafite);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Estados Grid */
+        .estados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .estado-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .estado-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .estado-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .estado-card-content {
+            padding: 1.5rem;
+        }
+
+        .estado-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--cinza-grafite);
+        }
+
+        .estado-count {
+            color: var(--verde-floresta);
+            font-weight: 600;
+        }
+
+        /* Trilhas Carrossel */
+        .trilhas-carrossel {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .trilhas-container {
+            display: flex;
+            gap: 1.5rem;
+            transition: transform 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .trilha-card {
+            min-width: 300px;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .trilha-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .trilha-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .trilha-card-content {
+            padding: 1.5rem;
+        }
+
+        .trilha-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--cinza-grafite);
+        }
+
+        .trilha-location {
+            color: #666;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .trilha-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .trilha-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .trilha-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .trilha-price {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--verde-floresta);
+            margin-bottom: 1rem;
+        }
+
+        /* Como Funciona */
+        .como-funciona {
+            background: var(--cinza-claro);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--verde-floresta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .step-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--cinza-grafite);
+        }
+
+        .step-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Guias */
+        .guias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .guia-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .guia-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .guia-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            object-fit: cover;
+        }
+
+        .guia-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--cinza-grafite);
+        }
+
+        .guia-location {
+            color: #666;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .guia-badges {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--bege-areia);
+            color: var(--marrom-terra);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge.cadastur {
+            background: var(--verde-floresta);
+            color: white;
+        }
+
+        /* Mapa */
+        .mapa-section {
+            background: var(--azul-petroleo);
+            color: white;
+        }
+
+        .mapa-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .mapa-content h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .mapa-placeholder {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Depoimentos */
+        .depoimentos-carrossel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .depoimentos-container {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .depoimento {
+            min-width: 350px;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .depoimento-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .depoimento-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .depoimento-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .depoimento-info h4 {
+            font-weight: 600;
+            color: var(--cinza-grafite);
+        }
+
+        .depoimento-info p {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        /* Conteúdo */
+        .conteudo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .conteudo-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .conteudo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .conteudo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .conteudo-card-content {
+            padding: 1.5rem;
+        }
+
+        .conteudo-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--cinza-grafite);
+        }
+
+        .conteudo-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--bege-areia);
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 1rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--cinza-grafite);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--bege-areia);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--bege-areia);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            text-align: center;
+            color: #ccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-hero {
+                flex-direction: column;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .mapa-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .skeleton-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .skeleton-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skeleton-text {
+            height: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skeleton-text.short {
+            width: 60%;
+        }
+
+        .skeleton-text.medium {
+            width: 80%;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .mt-4 { margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="/" class="logo">🏔️ Trekko</a>
+            
+            <ul class="nav-menu">
+                <li><a href="/trilhas.html">Trilhas</a></li>
+                <li><a href="/guias.html">Guias</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#ajuda">Ajuda</a></li>
+            </ul>
+
+            <div class="search-compact" id="searchCompact">
+                <input type="text" placeholder="Para onde vamos?" id="searchCompactInput">
+                <button class="btn btn-primary" onclick="performSearch()">🔍</button>
+            </div>
+
+            <div class="nav-actions">
+                <a href="#" class="btn btn-secondary" onclick="openModal('login')">Entrar</a>
+                <a href="#" class="btn btn-primary" onclick="openModal('cadastro')">Cadastrar</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Conecte-se com a natureza</h1>
+            <p>Descubra trilhas incríveis, encontre guias experientes e planeje sua próxima aventura.</p>
+            
+            <div class="search-hero">
+                <div class="search-field">
+                    <label>Para onde?</label>
+                    <input type="text" placeholder="Estado, cidade ou trilha" id="destinoInput">
+                </div>
+                <div class="search-field">
+                    <label>Datas</label>
+                    <input type="date" id="dataInput">
+                </div>
+                <div class="search-field">
+                    <label>Pessoas</label>
+                    <select id="pessoasInput">
+                        <option value="1">1 pessoa</option>
+                        <option value="2">2 pessoas</option>
+                        <option value="3">3 pessoas</option>
+                        <option value="4">4 pessoas</option>
+                        <option value="5">5 pessoas</option>
+                        <option value="6">6+ pessoas</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="searchTrilhas()" style="align-self: end;">
+                    Explorar trilhas
+                </button>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#" class="btn btn-secondary" onclick="openModal('guia')">Quero ser guia</a>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Trilhas catalogadas</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">200+</span>
+                <span class="stat-label">Guias CADASTUR</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">10k+</span>
+                <span class="stat-label">Avaliações verificadas</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explorar por Estado -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Explore por Estado</h2>
+            <p class="section-subtitle">Descubra as melhores trilhas em cada região do Brasil</p>
+            
+            <div class="estados-grid" id="estadosGrid">
+                <!-- Estados serão carregados dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Trilhas Populares -->
+    <section class="section" style="background: var(--cinza-claro);">
+        <div class="container">
+            <h2 class="section-title">Trilhas Populares</h2>
+            <p class="section-subtitle">As aventuras mais procuradas pelos nossos exploradores</p>
+            
+            <div class="trilhas-carrossel">
+                <div class="trilhas-container" id="trilhasContainer">
+                    <!-- Trilhas serão carregadas dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section class="section como-funciona">
+        <div class="container">
+            <h2 class="section-title">Como funciona</h2>
+            <p class="section-subtitle">Sua aventura em 3 passos simples</p>
+            
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-icon">🔍</div>
+                    <h3 class="step-title">1. Encontre sua trilha</h3>
+                    <p class="step-description">Explore nossa seleção de trilhas verificadas e escolha a aventura perfeita para você.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">👨‍🦯</div>
+                    <h3 class="step-title">2. Conecte-se com um guia</h3>
+                    <p class="step-description">Converse com guias certificados CADASTUR e agende sua data com segurança.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🏔️</div>
+                    <h3 class="step-title">3. Viva a aventura</h3>
+                    <p class="step-description">Desfrute de uma experiência única na natureza com cancelamento claro e pagamento seguro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guias em Destaque -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Guias em Destaque</h2>
+            <p class="section-subtitle">Conheça nossos guias mais experientes e bem avaliados</p>
+            
+            <div class="guias-grid" id="guiasGrid">
+                <!-- Guias serão carregados dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa Interativo -->
+    <section class="section mapa-section">
+        <div class="container">
+            <div class="mapa-container">
+                <div class="mapa-content">
+                    <h2 class="section-title">Explore no mapa</h2>
+                    <p class="section-subtitle">Descubra trilhas próximas a você ou em destinos dos seus sonhos</p>
+                    <a href="/trilhas.html" class="btn btn-primary mt-4">Ver todas as trilhas</a>
+                </div>
+                <div class="mapa-placeholder">
+                    🗺️ Mapa interativo em breve
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">O que dizem nossos exploradores</h2>
+            <p class="section-subtitle">Experiências reais de quem já viveu aventuras conosco</p>
+            
+            <div class="depoimentos-carrossel">
+                <div class="depoimentos-container" id="depoimentosContainer">
+                    <div class="depoimento">
+                        <p class="depoimento-text">"Experiência incrível! O guia era super experiente e me ajudou a conquistar meu primeiro pico. Recomendo demais!"</p>
+                        <div class="depoimento-author">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face" alt="Maria Silva" class="depoimento-avatar">
+                            <div class="depoimento-info">
+                                <h4>Maria Silva</h4>
+                                <p>Pico da Bandeira • Março 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="depoimento">
+                        <p class="depoimento-text">"Plataforma fantástica! Encontrei o guia perfeito para a Travessia Petrópolis-Teresópolis. Tudo muito organizado e seguro."</p>
+                        <div class="depoimento-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="João Santos" class="depoimento-avatar">
+                            <div class="depoimento-info">
+                                <h4>João Santos</h4>
+                                <p>Travessia Petrópolis-Teresópolis • Janeiro 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="depoimento">
+                        <p class="depoimento-text">"Como guia, a Trekko me ajudou a conectar com mais aventureiros. Plataforma séria e comprometida com a segurança."</p>
+                        <div class="depoimento-author">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Carlos Montanha" class="depoimento-avatar">
+                            <div class="depoimento-info">
+                                <h4>Carlos Montanha</h4>
+                                <p>Guia CADASTUR • Serra da Mantiqueira</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo/SEO -->
+    <section class="section" style="background: var(--cinza-claro);">
+        <div class="container">
+            <h2 class="section-title">Explore e aprenda</h2>
+            <p class="section-subtitle">Dicas e guias para tornar sua aventura ainda melhor</p>
+            
+            <div class="conteudo-grid">
+                <div class="conteudo-card">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=400&h=200&fit=crop" alt="Quando ir" loading="lazy">
+                    <div class="conteudo-card-content">
+                        <h3 class="conteudo-title">Quando ir</h3>
+                        <p class="conteudo-description">Descubra as melhores épocas para cada tipo de trilha e região do Brasil.</p>
+                    </div>
+                </div>
+                <div class="conteudo-card">
+                    <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=200&fit=crop" alt="Checklist essencial" loading="lazy">
+                    <div class="conteudo-card-content">
+                        <h3 class="conteudo-title">Checklist essencial</h3>
+                        <p class="conteudo-description">Lista completa de equipamentos e itens indispensáveis para sua aventura.</p>
+                    </div>
+                </div>
+                <div class="conteudo-card">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=200&fit=crop" alt="Trilhas dog-friendly" loading="lazy">
+                    <div class="conteudo-card-content">
+                        <h3 class="conteudo-title">Trilhas dog-friendly</h3>
+                        <p class="conteudo-description">Aventuras perfeitas para você e seu melhor amigo de quatro patas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter">
+        <div class="container">
+            <h2 class="section-title">Receba as melhores trilhas do mês</h2>
+            <p class="section-subtitle">Roteiros prontos + alertas de janela climática direto no seu e-mail</p>
+            
+            <form class="newsletter-form" onsubmit="submitNewsletter(event)">
+                <div class="form-row">
+                    <input type="text" placeholder="Seu nome" required id="newsletterNome">
+                    <input type="email" placeholder="Seu e-mail" required id="newsletterEmail">
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="lgpdConsent" required>
+                    <label for="lgpdConsent">Concordo em receber comunicações da Trekko e com a Política de Privacidade</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Quero receber</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Trilhas por Estado</h3>
+                    <ul>
+                        <li><a href="/trilhas.html?estado=SP">São Paulo</a></li>
+                        <li><a href="/trilhas.html?estado=RJ">Rio de Janeiro</a></li>
+                        <li><a href="/trilhas.html?estado=MG">Minas Gerais</a></li>
+                        <li><a href="/trilhas.html?estado=SC">Santa Catarina</a></li>
+                        <li><a href="/trilhas.html?estado=PR">Paraná</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Para Guias</h3>
+                    <ul>
+                        <li><a href="#" onclick="openModal('guia')">Tornar-se guia</a></li>
+                        <li><a href="/guias.html">Guias certificados</a></li>
+                        <li><a href="#ajuda">Central de ajuda</a></li>
+                        <li><a href="#suporte">Suporte técnico</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Empresa</h3>
+                    <ul>
+                        <li><a href="#sobre">Sobre nós</a></li>
+                        <li><a href="#termos">Termos de uso</a></li>
+                        <li><a href="#privacidade">Política de privacidade</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Conecte-se</h3>
+                    <ul>
+                        <li><a href="#instagram">Instagram</a></li>
+                        <li><a href="#facebook">Facebook</a></li>
+                        <li><a href="#youtube">YouTube</a></li>
+                        <li><a href="#whatsapp">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Trekko. Todos os direitos reservados. Conectando você com a natureza brasileira.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/homepage.js"></script>
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const searchCompact = document.getElementById('searchCompact');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+                searchCompact.classList.add('visible');
+            } else {
+                header.classList.remove('scrolled');
+                searchCompact.classList.remove('visible');
+            }
+        });
+
+        // Estados data
+        const estados = [
+            { nome: 'São Paulo', sigla: 'SP', trilhas: 45, imagem: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=300&h=150&fit=crop' },
+            { nome: 'Rio de Janeiro', sigla: 'RJ', trilhas: 38, imagem: 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=300&h=150&fit=crop' },
+            { nome: 'Minas Gerais', sigla: 'MG', trilhas: 52, imagem: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=150&fit=crop' },
+            { nome: 'Santa Catarina', sigla: 'SC', trilhas: 29, imagem: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=300&h=150&fit=crop' },
+            { nome: 'Paraná', sigla: 'PR', trilhas: 31, imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=150&fit=crop' },
+            { nome: 'Bahia', sigla: 'BA', trilhas: 24, imagem: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=300&h=150&fit=crop' },
+            { nome: 'Espírito Santo', sigla: 'ES', trilhas: 18, imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=150&fit=crop' },
+            { nome: 'Goiás', sigla: 'GO', trilhas: 22, imagem: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&h=150&fit=crop' }
+        ];
+
+        // Trilhas populares data
+        const trilhasPopulares = [
+            {
+                nome: 'Pico da Bandeira',
+                local: 'Alto Caparaó, MG',
+                duracao: '6h',
+                nivel: 'Difícil',
+                altimetria: '+1.200m',
+                rating: 4.8,
+                reviews: 156,
+                preco: 'R$ 280',
+                imagem: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop'
+            },
+            {
+                nome: 'Travessia Petrópolis-Teresópolis',
+                local: 'Serra dos Órgãos, RJ',
+                duracao: '3 dias',
+                nivel: 'Extremo',
+                altimetria: '+2.400m',
+                rating: 4.9,
+                reviews: 89,
+                preco: 'R$ 650',
+                imagem: 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=300&h=200&fit=crop'
+            },
+            {
+                nome: 'Pico das Agulhas Negras',
+                local: 'Itatiaia, RJ/MG',
+                duracao: '8h',
+                nivel: 'Extremo',
+                altimetria: '+1.400m',
+                rating: 4.7,
+                reviews: 203,
+                preco: 'R$ 320',
+                imagem: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop'
+            },
+            {
+                nome: 'Trilha das Sete Praias',
+                local: 'Ubatuba, SP',
+                duracao: '4h',
+                nivel: 'Moderado',
+                altimetria: '+300m',
+                rating: 4.6,
+                reviews: 124,
+                preco: 'R$ 180',
+                imagem: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=300&h=200&fit=crop'
+            },
+            {
+                nome: 'Pico do Marins',
+                local: 'Piquete, SP',
+                duracao: '5h',
+                nivel: 'Difícil',
+                altimetria: '+800m',
+                rating: 4.5,
+                reviews: 98,
+                preco: 'R$ 220',
+                imagem: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=300&h=200&fit=crop'
+            }
+        ];
+
+        // Guias data
+        const guiasDestaque = [
+            {
+                nome: 'Carlos Silva',
+                local: 'Serra da Mantiqueira, MG',
+                avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face',
+                idiomas: ['Português', 'Inglês'],
+                rating: 0.0,
+                reviews: 0,
+                cadastur: true
+            },
+            {
+                nome: 'Ana Costa',
+                local: 'Chapada Diamantina, BA',
+                avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face',
+                idiomas: ['Português', 'Espanhol'],
+                rating: 0.0,
+                reviews: 0,
+                cadastur: true
+            },
+            {
+                nome: 'Pedro Montanha',
+                local: 'Serra dos Órgãos, RJ',
+                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face',
+                idiomas: ['Português', 'Inglês', 'Francês'],
+                rating: 0.0,
+                reviews: 0,
+                cadastur: true
+            },
+            {
+                nome: 'Lucia Aventura',
+                local: 'Campos do Jordão, SP',
+                avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face',
+                idiomas: ['Português'],
+                rating: 0.0,
+                reviews: 0,
+                cadastur: true
+            }
+        ];
+
+        // Load estados
+        function loadEstados() {
+            const grid = document.getElementById('estadosGrid');
+            grid.innerHTML = estados.map(estado => `
+                <div class="estado-card fade-in" onclick="filterByEstado('${estado.sigla}')">
+                    <img src="${estado.imagem}" alt="${estado.nome}" loading="lazy">
+                    <div class="estado-card-content">
+                        <div class="estado-name">${estado.nome}</div>
+                        <div class="estado-count">${estado.trilhas} trilhas</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load trilhas populares
+        function loadTrilhasPopulares() {
+            const container = document.getElementById('trilhasContainer');
+            
+            // Show skeleton loading first
+            container.innerHTML = Array(5).fill(0).map(() => `
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text short"></div>
+                    <div class="skeleton skeleton-text medium"></div>
+                </div>
+            `).join('');
+
+            // Load actual content after delay
+            setTimeout(() => {
+                container.innerHTML = trilhasPopulares.map(trilha => `
+                    <div class="trilha-card fade-in" onclick="viewTrilha('${trilha.nome}')">
+                        <img src="${trilha.imagem}" alt="${trilha.nome}" loading="lazy">
+                        <div class="trilha-card-content">
+                            <h3 class="trilha-title">${trilha.nome}</h3>
+                            <p class="trilha-location">📍 ${trilha.local}</p>
+                            <div class="trilha-stats">
+                                <span class="trilha-stat">⏱️ ${trilha.duracao}</span>
+                                <span class="trilha-stat">📊 ${trilha.nivel}</span>
+                                <span class="trilha-stat">📈 ${trilha.altimetria}</span>
+                            </div>
+                            <div class="trilha-rating">
+                                <span class="stars">⭐ ${trilha.rating}</span>
+                                <span>(${trilha.reviews} avaliações)</span>
+                            </div>
+                            <div class="trilha-price">A partir de ${trilha.preco}</div>
+                            <button class="btn btn-primary" style="width: 100%;">Ver detalhes</button>
+                        </div>
+                    </div>
+                `).join('');
+            }, 1000);
+        }
+
+        // Load guias
+        function loadGuias() {
+            const grid = document.getElementById('guiasGrid');
+            grid.innerHTML = guiasDestaque.map(guia => `
+                <div class="guia-card fade-in" onclick="viewGuia('${guia.nome}')">
+                    <img src="${guia.avatar}" alt="${guia.nome}" class="guia-avatar">
+                    <h3 class="guia-name">${guia.nome}</h3>
+                    <p class="guia-location">📍 ${guia.local}</p>
+                    <div class="guia-badges">
+                        ${guia.cadastur ? '<span class="badge cadastur">CADASTUR</span>' : ''}
+                        ${guia.idiomas.map(idioma => `<span class="badge">${idioma}</span>`).join('')}
+                    </div>
+                    <div class="trilha-rating">
+                        <span class="stars">⭐ ${guia.rating}</span>
+                        <span>(${guia.reviews} avaliações)</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Conversar com guia</button>
+                </div>
+            `).join('');
+        }
+
+        // Search functions
+        function searchTrilhas() {
+            const destino = document.getElementById('destinoInput').value;
+            const data = document.getElementById('dataInput').value;
+            const pessoas = document.getElementById('pessoasInput').value;
+            
+            // GA4 event
+            gtag('event', 'search_submit', {
+                search_term: destino,
+                date: data,
+                people_count: pessoas
+            });
+            
+            // Redirect to trilhas page with filters
+            const params = new URLSearchParams();
+            if (destino) params.append('destino', destino);
+            if (data) params.append('data', data);
+            if (pessoas) params.append('pessoas', pessoas);
+            
+            window.location.href = `/trilhas.html?${params.toString()}`;
+        }
+
+        function performSearch() {
+            const term = document.getElementById('searchCompactInput').value;
+            gtag('event', 'search_submit', { search_term: term });
+            window.location.href = `/trilhas.html?q=${encodeURIComponent(term)}`;
+        }
+
+        function filterByEstado(sigla) {
+            gtag('event', 'filter_apply', { filter_type: 'estado', filter_value: sigla });
+            window.location.href = `/trilhas.html?estado=${sigla}`;
+        }
+
+        function viewTrilha(nome) {
+            gtag('event', 'trail_card_click', { trail_name: nome });
+            window.location.href = `/trilha.html?nome=${encodeURIComponent(nome)}`;
+        }
+
+        function viewGuia(nome) {
+            gtag('event', 'guide_contact_click', { guide_name: nome });
+            window.location.href = `/guia.html?nome=${encodeURIComponent(nome)}`;
+        }
+
+        // Newsletter
+        function submitNewsletter(event) {
+            event.preventDefault();
+            const nome = document.getElementById('newsletterNome').value;
+            const email = document.getElementById('newsletterEmail').value;
+            
+            gtag('event', 'lead_submit', {
+                method: 'newsletter',
+                name: nome,
+                email: email
+            });
+            
+            // Show success message
+            alert('Obrigado! Você receberá nossas melhores trilhas em breve.');
+            event.target.reset();
+        }
+
+        // Modal functions (placeholder)
+        function openModal(type) {
+            gtag('event', 'modal_open', { modal_type: type });
+            alert(`Modal ${type} será implementado em breve!`);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadEstados();
+            loadTrilhasPopulares();
+            loadGuias();
+            
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = Math.random() * 0.3 + 's';
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards
+            setTimeout(() => {
+                document.querySelectorAll('.estado-card, .trilha-card, .guia-card, .step, .depoimento, .conteudo-card').forEach(el => {
+                    observer.observe(el);
+                });
+            }, 100);
+        });
+
+        // Auto-rotate depoimentos
+        let depoimentoIndex = 0;
+        setInterval(() => {
+            const container = document.getElementById('depoimentosContainer');
+            const depoimentos = container.children;
+            if (depoimentos.length > 0) {
+                depoimentoIndex = (depoimentoIndex + 1) % depoimentos.length;
+                container.style.transform = `translateX(-${depoimentoIndex * 370}px)`;
+            }
+        }, 5000);
+    </script>
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Trekko",
+        "url": "https://www.trekko.com.br",
+        "logo": "https://www.trekko.com.br/images/logo.png",
+        "description": "Plataforma de trilhas e guias certificados no Brasil",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "BR"
+        },
+        "sameAs": [
+            "https://www.instagram.com/trekko",
+            "https://www.facebook.com/trekko"
+        ]
+    }
+    </script>
+</body>
+</html>
+
