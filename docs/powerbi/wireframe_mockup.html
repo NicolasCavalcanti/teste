@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Dashboard Captura de Valor 2026</title>
+<style>
+  :root{
+    --primaria:#0B4F6C; --apoio:#2E86AB; --fundo:#F4F6F8; --texto:#1C2833;
+    --bom:#2E7D32; --atencao:#F9A825; --critico:#C62828; --neutro:#9E9E9E; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--fundo);color:var(--texto)}
+  header{background:var(--primaria);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header .logo{font-weight:700;font-size:18px;letter-spacing:.5px}
+  header .titulo{font-size:14px;opacity:.9}
+  header .filtros{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  header .chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:4px 12px;font-size:12px}
+  nav{display:flex;gap:2px;background:#082f40;padding:0 12px;flex-wrap:wrap}
+  nav button{background:none;border:none;color:#cfe0e8;padding:10px 14px;cursor:pointer;font-size:13px;border-bottom:3px solid transparent}
+  nav button.ativo{color:#fff;border-bottom-color:var(--apoio);font-weight:600}
+  main{padding:18px;max-width:1180px;margin:0 auto}
+  .aviso{font-size:12px;color:#5a6b78;margin:0 0 14px}
+  .grid{display:grid;gap:12px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .card{background:var(--card);border:1px solid #e3e8ec;border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .card .rot{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#7a8791}
+  .card .val{font-size:30px;font-weight:600;margin:4px 0;line-height:1}
+  .card .sub{font-size:13px}
+  .up{color:var(--bom)} .down{color:var(--critico)} .warn{color:var(--atencao)} .mut{color:var(--neutro)}
+  .row2{grid-template-columns:1.4fr 1fr}
+  .row-eq{grid-template-columns:1fr 1fr}
+  .viz{background:var(--card);border:1px solid #e3e8ec;border-radius:10px;padding:14px 16px;min-height:190px}
+  .viz h3{margin:0 0 12px;font-size:14px;color:var(--primaria)}
+  .bar{height:22px;border-radius:4px;background:var(--apoio);margin:6px 0;position:relative;color:#fff;font-size:11px;display:flex;align-items:center;padding-left:8px}
+  .bar.r{background:var(--critico)} .bar.g{background:var(--bom)} .bar.a{background:var(--atencao)}
+  .bar span.lbl{position:absolute;left:-0;top:-18px;color:var(--texto);font-size:11px}
+  .line-mock{height:150px;background:
+      linear-gradient(transparent 0 0);
+      position:relative;border-left:2px solid #cfd8dd;border-bottom:2px solid #cfd8dd}
+  svg{width:100%;height:150px}
+  .lgd{font-size:11px;color:#5a6b78;display:flex;gap:14px;margin-top:8px}
+  .lgd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:right;padding:6px 8px;border-bottom:1px solid #eef2f4}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:#7a8791;font-weight:600;font-size:11px;text-transform:uppercase}
+  .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;color:#fff}
+  footer{padding:12px 20px;font-size:11px;color:#7a8791;text-align:center;border-top:1px solid #e3e8ec;margin-top:8px}
+  .page{display:none} .page.ativo{display:block}
+  .funnel div{margin:6px 0;color:#fff;padding:8px 12px;border-radius:4px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:6px;background:#fdecea;color:var(--critico);border:1px solid #f5c6c0}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">TMO</span>
+  <span class="titulo">Captura de Valor 2026 — posição de <b>Maio/2026</b></span>
+  <div class="filtros">
+    <span class="chip">Torre ▾</span><span class="chip">Projeto ▾</span>
+    <span class="chip">Responsável ▾</span><span class="chip">Mês ▾</span>
+    <span class="chip">⟲ Limpar</span>
+  </div>
+</header>
+<nav>
+  <button class="ativo" data-p="p1">Visão Executiva</button>
+  <button data-p="p2">Desempenho &amp; Desvios</button>
+  <button data-p="p3">Torres &amp; Projetos</button>
+  <button data-p="p4">Apuração &amp; Status</button>
+  <button data-p="p5">Detalhe do Indicador</button>
+  <button data-p="p6">Governança</button>
+</nav>
+<main>
+  <p class="aviso">Mockup estático de validação. Números reais extraídos da base oficial
+   (unidade “Valor Monetário”, linhas informadas). Farol/faixas sujeitos a validação (PV-4).</p>
+
+  <!-- P1 -->
+  <section class="page ativo" id="p1">
+    <div class="grid kpis">
+      <div class="card"><div class="rot">Realizado YTD</div><div class="val">R$ 210,3<small> mi</small></div><div class="sub up">▲ +9,9% vs plano</div></div>
+      <div class="card"><div class="rot">Planejado YTD</div><div class="val">R$ 191,3<small> mi</small></div><div class="sub mut">base de comparação</div></div>
+      <div class="card"><div class="rot">Atingimento</div><div class="val up">109,9%</div><div class="sub up">✓ No/acima do plano</div></div>
+      <div class="card"><div class="rot">Desvio</div><div class="val up">+R$ 19,0<small> mi</small></div><div class="sub up">ganho adicional</div></div>
+      <div class="card"><div class="rot">Forecast</div><div class="val mut" style="font-size:18px;margin-top:10px">Não preenchido</div><div class="sub mut">ver PV-3</div></div>
+    </div>
+    <div class="grid row2" style="margin-top:12px">
+      <div class="viz">
+        <h3>Curva acumulada — Planejado × Realizado (R$)</h3>
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none">
+          <polyline points="0,120 90,105 180,90 270,70 360,55 450,45" fill="none" stroke="#2E86AB" stroke-width="3"/>
+          <polyline points="0,115 90,95 180,80 270,58 360,40 450,30" fill="none" stroke="#0B4F6C" stroke-width="3"/>
+        </svg>
+        <div class="lgd"><span><i style="background:#0B4F6C"></i>Realizado</span><span><i style="background:#2E86AB"></i>Planejado</span></div>
+      </div>
+      <div class="viz">
+        <h3>Participação por torre (realizado)</h3>
+        <div class="bar g" style="width:92%"><span class="lbl">PDI — R$ 195,4 mi</span>83%</div>
+        <div class="bar" style="width:22%"><span class="lbl">PE — R$ 19,6 mi</span>8%</div>
+        <div class="bar" style="width:16%"><span class="lbl">TD — R$ 12,8 mi</span>5%</div>
+        <div class="bar a" style="width:6%"><span class="lbl">PEE — R$ 0 (PV-5)</span></div>
+      </div>
+    </div>
+    <div class="grid row-eq" style="margin-top:12px">
+      <div class="viz"><h3>Top projetos — contribuição</h3>
+        <div class="bar g" style="width:90%">Projeto A</div>
+        <div class="bar g" style="width:64%">Projeto B</div>
+        <div class="bar g" style="width:41%">Projeto C</div></div>
+      <div class="viz"><h3>Top projetos — maior desvio negativo</h3>
+        <div class="bar r" style="width:70%">Projeto X</div>
+        <div class="bar r" style="width:48%">Projeto Y</div>
+        <div class="bar r" style="width:30%">Projeto Z</div></div>
+    </div>
+  </section>
+
+  <!-- P2 -->
+  <section class="page" id="p2">
+    <div class="viz"><h3>Planejado × Realizado por mês (R$)</h3>
+      <svg viewBox="0 0 500 150" preserveAspectRatio="none">
+        <g fill="#2E86AB"><rect x="10" y="60" width="24" height="90"/><rect x="80" y="40" width="24" height="110"/><rect x="150" y="55" width="24" height="95"/><rect x="220" y="40" width="24" height="110"/><rect x="290" y="42" width="24" height="108"/></g>
+        <g fill="#0B4F6C"><rect x="38" y="52" width="24" height="98"/><rect x="108" y="30" width="24" height="120"/><rect x="178" y="48" width="24" height="102"/><rect x="248" y="30" width="24" height="120"/><rect x="318" y="18" width="24" height="132"/></g>
+      </svg>
+      <div class="lgd"><span><i style="background:#2E86AB"></i>Planejado</span><span><i style="background:#0B4F6C"></i>Realizado</span><span>Jan–Mai fechados; Jun parcial</span></div>
+    </div>
+    <div class="grid row-eq" style="margin-top:12px">
+      <div class="viz"><h3>Waterfall — Planejado → Realizado</h3>
+        <svg viewBox="0 0 500 150"><rect x="10" y="30" width="60" height="110" fill="#2E86AB"/><rect x="110" y="20" width="60" height="20" fill="#2E7D32"/><rect x="210" y="40" width="60" height="20" fill="#2E7D32"/><rect x="310" y="55" width="60" height="14" fill="#C62828"/><rect x="410" y="18" width="60" height="122" fill="#0B4F6C"/></svg>
+        <div class="lgd">Plano → ganhos → perdas → Realizado</div></div>
+      <div class="viz"><h3>Atingimento % mês a mês</h3>
+        <svg viewBox="0 0 500 150"><polyline points="0,60 100,50 200,55 300,20 400,25 500,90" fill="none" stroke="#0B4F6C" stroke-width="3"/><line x1="0" y1="45" x2="500" y2="45" stroke="#9E9E9E" stroke-dasharray="4" /></svg>
+        <div class="lgd">linha tracejada = 100%</div></div>
+    </div>
+  </section>
+
+  <!-- P3 -->
+  <section class="page" id="p3">
+    <div class="viz"><h3>Ranking de torres — realizado e atingimento</h3>
+      <table>
+        <thead><tr><th>Torre</th><th>Planejado</th><th>Realizado</th><th>Desvio</th><th>Atingimento</th></tr></thead>
+        <tbody>
+          <tr><td>PDI</td><td>—</td><td>R$ 195,4 mi</td><td class="up">▲</td><td><span class="pill" style="background:var(--bom)">✓</span></td></tr>
+          <tr><td>PE</td><td>—</td><td>R$ 19,6 mi</td><td class="warn">▲</td><td><span class="pill" style="background:var(--atencao)">▲</span></td></tr>
+          <tr><td>TD</td><td>—</td><td>R$ 12,8 mi</td><td class="warn">▲</td><td><span class="pill" style="background:var(--atencao)">▲</span></td></tr>
+          <tr><td>PEE</td><td>—</td><td class="mut">R$ 0</td><td class="mut">—</td><td><span class="pill" style="background:var(--neutro)">— sem dado</span></td></tr>
+        </tbody>
+      </table>
+      <p class="aviso">Matriz Projeto × (Plan/Real/Desvio/Atingimento) com drill-down torre → projeto → responsável e drill-through ao indicador.</p>
+    </div>
+  </section>
+
+  <!-- P4 -->
+  <section class="page" id="p4">
+    <div class="grid row-eq">
+      <div class="viz"><h3>Funil de apuração (indicadores)</h3>
+        <div class="funnel">
+          <div style="background:#0B4F6C;width:100%">Total 611</div>
+          <div style="background:#2E7D32;width:78%">Apurado — 289</div>
+          <div style="background:#F9A825;width:55%">Pendente Apuração — 166</div>
+          <div style="background:#9E9E9E;width:45%">Sem resultado — 155</div>
+        </div>
+      </div>
+      <div class="viz"><h3>Pendências</h3>
+        <p class="aviso">Valor/qtd pendente por responsável e por torre. 474 indicadores marcados
+        “Necessário revisão” (acompanhamento_2026).</p>
+        <div class="bar a" style="width:80%">Responsável 1</div>
+        <div class="bar a" style="width:55%">Responsável 2</div>
+        <div class="bar a" style="width:35%">Responsável 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P5 -->
+  <section class="page" id="p5">
+    <div class="viz"><h3>Detalhe do indicador (drill-through)</h3>
+      <p class="aviso">Cabeçalho: indicador · objetivo · torre · projeto · responsável · unidade · cadência · origem.</p>
+      <table>
+        <thead><tr><th>Mês</th><th>Planejado</th><th>Realizado</th><th>Desvio</th></tr></thead>
+        <tbody>
+          <tr><td>Jan</td><td>R$ …</td><td>R$ …</td><td class="up">▲</td></tr>
+          <tr><td>Fev</td><td>R$ …</td><td>R$ …</td><td class="up">▲</td></tr>
+          <tr><td>Mar</td><td>R$ …</td><td>R$ …</td><td class="down">▼</td></tr>
+        </tbody>
+      </table>
+      <p><span class="badge">flag: verificar duplicidade / registro incompleto (quando aplicável)</span></p>
+    </div>
+  </section>
+
+  <!-- P6 -->
+  <section class="page" id="p6">
+    <div class="grid row-eq">
+      <div class="viz"><h3>Ocorrências de qualidade (abertas)</h3>
+        <div class="bar r" style="width:20%">ERROR — 5</div>
+        <div class="bar a" style="width:24%">WARNING — 6</div>
+        <div class="bar" style="width:90%">INFO — 62</div>
+        <p class="aviso">Total aberto: 73. Tipos: texto normalizado, campo obrigatório ausente,
+        datas ausentes, chave duplicada.</p>
+      </div>
+      <div class="viz"><h3>Definições &amp; carimbo</h3>
+        <p class="aviso">Glossário e definição de KPIs (fonte: data_dictionary, 125 termos).
+        Pontos de validação PV-1…PV-10 listados na especificação.</p>
+        <p class="aviso"><b>Última carga:</b> 2026-07-20 · Acompanhamento Capturas de valor 2026 (6).xlsx ·
+        611 registros / 21.996 fatos.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Fonte: captura_valor_2026_atualizado_v6.sqlite · carga 2026-07-20 · mockup de validação (não é o dashboard final)</footer>
+<script>
+  const btns=document.querySelectorAll('nav button');
+  btns.forEach(b=>b.onclick=()=>{
+    btns.forEach(x=>x.classList.remove('ativo'));b.classList.add('ativo');
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('ativo'));
+    document.getElementById(b.dataset.p).classList.add('ativo');
+  });
+</script>
+</body>
+</html>
