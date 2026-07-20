@@ -1,0 +1,32 @@
+{
+  "name": "TMO Captura de Valor 2026",
+  "dataColors": [
+    "#0B4F6C", "#2E86AB", "#2E7D32", "#F9A825", "#C62828",
+    "#5D6D7E", "#48A9A6", "#9E9E9E", "#1C2833", "#A6CEE3"
+  ],
+  "foreground": "#1C2833",
+  "foregroundNeutralSecondary": "#5A6B78",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F8",
+  "tableAccent": "#0B4F6C",
+  "good": "#2E7D32",
+  "neutral": "#F9A825",
+  "bad": "#C62828",
+  "maximum": "#0B4F6C",
+  "minimum": "#F4F6F8",
+  "textClasses": {
+    "title":    { "color": "#0B4F6C", "fontSize": 14, "fontFace": "Segoe UI Semibold" },
+    "header":   { "color": "#1C2833", "fontSize": 12, "fontFace": "Segoe UI Semibold" },
+    "callout":  { "color": "#0B4F6C", "fontSize": 32, "fontFace": "Segoe UI" },
+    "label":    { "color": "#5A6B78", "fontSize": 10, "fontFace": "Segoe UI" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E3E8EC" } }, "radius": 8 }],
+        "title": [{ "fontColor": { "solid": { "color": "#0B4F6C" } }, "fontSize": 13, "fontFamily": "Segoe UI Semibold" }]
+      }
+    }
+  }
+}
